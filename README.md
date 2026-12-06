@@ -2,8 +2,6 @@
 
 A single-file 2D sandbox game inspired by Terraria — world generation, pixel art, lighting, and music are all procedurally created at runtime in one self-contained `index.html` (~62 KB of plain JavaScript, no external libraries).
 
-[![Deploy to GitHub Pages](https://github.com/joonanykanen/terraclone/actions/workflows/deploy.yml/badge.svg)](https://github.com/joonanykanen/terraclone/actions/workflows/deploy.yml)
-
 **Play:** [https://joonanykanen.github.io/terraclone/](https://joonanykanen.github.io/terraclone/) — or download [`index.html`](index.html) and open it in any browser.
 
 <picture>
