@@ -155,9 +155,9 @@ const TILES = {
   4: { name: 'Sand', solid: true, hardness: .22, pick: 0, item: 'sand', color: '#d9bd72' },
   5: { name: 'Wood', solid: true, hardness: .38, pick: 0, item: 'wood', color: '#8b5a35' },
   6: { name: 'Leaves', solid: false, hardness: .14, pick: 0, item: 'leaves', color: '#3f8148' },
-  7: { name: 'Iron Ore', solid: true, hardness: 1.05, pick: 2, item: 'iron_ore', color: '#a79b8d' },
-  8: { name: 'Gold Ore', solid: true, hardness: 1.35, pick: 3, item: 'gold_ore', color: '#b49a58' },
-  9: { name: 'Diamond Ore', solid: true, hardness: 1.7, pick: 4, item: 'diamond_ore', color: '#82c9d4' },
+  7: { name: 'Iron Ore', solid: true, hardness: 1.05, pick: 1, item: 'iron_ore', color: '#a79b8d' },
+  8: { name: 'Gold Ore', solid: true, hardness: 1.35, pick: 2, item: 'gold_ore', color: '#b49a58' },
+  9: { name: 'Diamond Ore', solid: true, hardness: 1.7, pick: 3, item: 'diamond_ore', color: '#82c9d4' },
   10: { name: 'Snow', solid: true, hardness: .24, pick: 0, item: 'snow', color: '#e5f2f5' },
   11: { name: 'Torch', solid: false, hardness: .06, pick: 0, item: 'torch', color: '#ffd166' },
   12: { name: 'Plank', solid: true, hardness: .32, pick: 0, item: 'plank', color: '#b17a47' },
@@ -1735,6 +1735,9 @@ function selfTest() {
   for (const r of RECIPES) {
     assert(ITEMS[r.out], `Recipe output ${r.out}`);
     for (const id of Object.keys(r.ingredients)) assert(ITEMS[id], `Recipe ingredient ${id}`);
+  }
+  for (const [ore, pickaxe] of [[T.IRON, 'wood_pickaxe'], [T.GOLD, 'iron_pickaxe'], [T.DIAMOND, 'gold_pickaxe']]) {
+    assert(TILES[ore].pick <= ITEMS[pickaxe].power, `Mining progression: ${pickaxe}`);
   }
   const slots = Array(1).fill(null);
   assert(addTo(slots, 'wood', 100) === 1, 'Inventory stack limit');
