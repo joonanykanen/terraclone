@@ -9,13 +9,13 @@ A single-file 2D sandbox game inspired by Terraria — world generation, pixel a
   <img src="screenshots/hero_day.png" alt="TerraClone gameplay — forest biome at day and night">
 </picture>
 
-![Torch-lit cave with ore veins](screenshots/cave.png)
+![Natural cave with ore veins](screenshots/cave.png)
 
 ![King Slime boss fight](screenshots/boss.png)
 
 ![Inventory and crafting](screenshots/inventory.png)
 
-**Controls:** WASD/Arrows move · Space/W jump · LMB mine/attack · RMB place · E inventory · R craft · F use · M music · 1-0/wheel hotbar
+**Controls:** WASD/Arrows move · Space/W jump · LMB mine/attack · RMB place · E inventory · click recipe/R craft · F use · M music · 1-0/wheel hotbar
 
 Built with [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) using the DeepSeek Harness agent harness.
 

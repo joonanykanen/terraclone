@@ -27,7 +27,7 @@
   #inventory { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 780px; max-width: 96%; max-height: 92%; display: flex; gap: 14px; padding: 12px; background: #171d2cf5; border: 3px solid #59627a; box-shadow: 0 8px 30px #000a; pointer-events: auto; }
   .inventoryMain { min-width: 0; }
   .panelTitle { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; font-size: 15px; font-weight: bold; }
-  .panelTitle button, .craftButton, #sortBtn, #closeInventory { margin-left: auto; padding: 4px 8px; color: #fff; background: #35415c; border: 1px solid #7582a0; cursor: pointer; font: inherit; font-size: 11px; }
+  .panelTitle button, #sortBtn, #closeInventory { margin-left: auto; padding: 4px 8px; color: #fff; background: #35415c; border: 1px solid #7582a0; cursor: pointer; font: inherit; font-size: 11px; }
   .panelTitle button + button { margin-left: 0; }
   #armorRow { display: flex; gap: 5px; align-items: center; margin-bottom: 9px; font-size: 11px; color: #b9c2d8; }
   #armorSlots { display: flex; gap: 4px; }
@@ -38,7 +38,6 @@
   .recipe.selected { background: #35415c88; }
   .recipe .recipeName { flex: 1; }
   .recipe .ingredients { display: block; color: #aeb8ce; font-size: 10px; }
-  .recipe .craftButton { margin-left: 0; flex: 0 0 auto; }
   #notifications { left: 50%; top: 68px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .notification { padding: 5px 10px; background: #111d; border: 1px solid #ffffff44; font-size: 12px; text-align: center; animation: floatNotice 2.2s forwards; }
   @keyframes floatNotice { 0% { opacity: 0; transform: translateY(8px); } 12%, 75% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-12px); } }
@@ -69,7 +68,7 @@
       <div id="inventoryGrid"></div>
     </div>
     <div class="crafting">
-      <div class="panelTitle">Recipes <span style="font-size:10px;color:#aeb8ce">R to craft</span></div>
+      <div class="panelTitle">Recipes <span style="font-size:10px;color:#aeb8ce">Click or R to craft</span></div>
       <div id="recipes"></div>
     </div>
   </div>
@@ -270,7 +269,7 @@ function generateWorld(seed) {
     const chance = biomes[x] === 'Forest' ? .12 : biomes[x] === 'Snow Tundra' ? .045 : .018;
     if (rand() > chance) continue;
     const trunkHeight = 4 + Math.floor(rand() * (biomes[x] === 'Forest' ? 5 : 3));
-    const baseY = surface[x] - 1;
+    const baseY = surface[x];
     for (let i = 1; i <= trunkHeight; i++) {
       const yy = baseY - i;
       if (yy > 0 && tiles[yy * W + x] === T.AIR) tiles[yy * W + x] = T.WOOD;
@@ -788,7 +787,7 @@ function updatePlayer(dt) {
   player.vx += clamp(targetSpeed - player.vx, -acceleration * dt, acceleration * dt);
   if (direction) player.facing = direction;
   if (keys.KeyS || keys.ArrowDown) player.vy += 500 * dt;
-  if (jumpQueued && player.onGround) {
+  if ((jumpQueued || keys.Space || keys.KeyW || keys.ArrowUp) && player.onGround) {
     player.vy = -335;
     player.onGround = false;
     player.fallStart = player.y;
@@ -1526,7 +1525,7 @@ function drawLighting() {
       else alpha = lerp(.9, .68, daylight);
       if (y > H * .78) alpha = Math.min(.97, alpha + .04);
       lightCtx.fillStyle = `rgba(0,0,0,${alpha})`;
-      lightCtx.fillRect(x * TILE - camera.x, y * TILE - camera.y, TILE, TILE);
+      lightCtx.fillRect(Math.floor(x * TILE - camera.x), Math.floor(y * TILE - camera.y), TILE, TILE);
     }
   }
   lightCtx.globalCompositeOperation = 'destination-out';
@@ -1642,19 +1641,8 @@ function renderRecipes() {
     ingredients.className = 'ingredients';
     ingredients.textContent = Object.entries(r.ingredients).map(([id, count]) => `${count} ${ITEMS[id].name}`).join(', ');
     name.appendChild(ingredients);
-    const button = document.createElement('button');
-    button.className = 'craftButton';
-    button.type = 'button';
-    button.textContent = 'Craft';
-    button.addEventListener('click', event => {
-      event.stopPropagation();
-      craftRecipe(index);
-    });
-    row.addEventListener('click', () => {
-      selectedRecipe = index;
-      renderRecipes();
-    });
-    row.append(name, button);
+    row.addEventListener('click', () => craftRecipe(index));
+    row.append(name);
     list.appendChild(row);
   });
 }
