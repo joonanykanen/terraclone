@@ -1,6 +1,6 @@
 # TerraClone
 
-A single-file 2D sandbox game inspired by Terraria — world generation, pixel art, lighting, and music are all procedurally created at runtime in one self-contained `index.html` (~62 KB of plain JavaScript, no external libraries).
+A single-file 2D sandbox game inspired by Terraria — world generation, pixel art, lighting, and music are all procedurally created at runtime in one self-contained `index.html` (~75 KB, no external libraries).
 
 **Play:** [https://joonanykanen.github.io/terraclone/](https://joonanykanen.github.io/terraclone/) — or download [`index.html`](index.html) and open it in any browser.
 
@@ -13,7 +13,13 @@ A single-file 2D sandbox game inspired by Terraria — world generation, pixel a
 
 ![King Slime boss fight](screenshots/boss.png)
 
-**Controls:** A/D or ←/→ move · W/Space jump · LMB mine/attack · RMB place/use · E inventory & crafting · R craft first recipe · 1-0/wheel hotbar · M music
+![Inventory and crafting](screenshots/inventory.png)
+
+**Controls:** WASD/Arrows move · Space/W jump · LMB mine/attack · RMB place · E inventory · R craft · F use · M music · 1-0/wheel hotbar
+
+Built with [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) using the DeepSeek Harness agent harness.
+
+---
 
 ### Prompt
 
